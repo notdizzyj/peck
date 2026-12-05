@@ -4,26 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peck — Support &amp; Privacy</title>
-  <meta name="description" content="Peck for iPhone — Smart screenshot organizing right on your phone. No login, no uploads, zero data collection.">
+  <meta name="description" content="Peck for iPhone &amp; iPad — Fast offline screenshot organizing right on your device. 14-day free full trial, one-time purchase, no subscriptions, zero data collection.">
   <style>
     :root {
-      --bg: #F8F5EF;
-      --card: #FFFDF9;
-      --ink: #1E1D1B;
-      --muted: #66615A;
-      --line: #E6E0D4;
-      --accent: #C84B31;
-      --accent-soft: #F7E8E3;
+      --bg: #F2F2F4;
+      --card: #FFFFFF;
+      --subtle: #F7F7F9;
+      --ink: #111114;
+      --muted: #585860;
+      --line: #E2E2E7;
+      --accent: #111114;
+      --accent-soft: #EBEBEF;
+      --crest: #D43B32;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #161513;
-        --card: #201E1B;
-        --ink: #F2EFE9;
-        --muted: #ACA59A;
-        --line: #33302B;
-        --accent: #E26B52;
-        --accent-soft: #36221D;
+        --bg: #060608;
+        --card: #121216;
+        --subtle: #1A1A20;
+        --ink: #F6F6F9;
+        --muted: #A4A4AE;
+        --line: #282830;
+        --accent: #F6F6F9;
+        --accent-soft: #1E1E25;
+        --crest: #E5534B;
       }
     }
     * { box-sizing: border-box; }
@@ -60,15 +64,27 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: var(--ink);
-      color: var(--bg);
+      background: #111114;
+      color: #F6F6F9;
       display: grid;
       place-items: center;
       font-weight: 700;
       font-size: 18px;
       letter-spacing: -0.03em;
+      position: relative;
+      border: 1px solid var(--line);
     }
-    .brand-name { font-weight: 700; font-size: 18px; }
+    .mark::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--crest);
+    }
+    .brand-name { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
     nav { display: flex; gap: 18px; flex-wrap: wrap; }
     nav a {
       color: var(--muted);
@@ -76,17 +92,18 @@
       font-size: 14px;
       font-weight: 500;
     }
-    nav a:hover, nav a.active { color: var(--accent); }
+    nav a:hover, nav a.active { color: var(--ink); font-weight: 600; }
     .hero {
       padding: 40px 0 28px;
     }
     .badge {
       display: inline-block;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--ink);
+      border: 1px solid var(--line);
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
@@ -110,7 +127,7 @@
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 22px;
     }
     .card h2 {
@@ -124,7 +141,7 @@
     }
     .btn {
       display: inline-block;
-      color: var(--accent);
+      color: var(--ink);
       font-weight: 600;
       font-size: 14.5px;
       text-decoration: none;
@@ -133,7 +150,7 @@
     .section {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 24px;
       margin-top: 20px;
     }
@@ -156,7 +173,8 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-    footer a { color: var(--accent); text-decoration: none; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -174,23 +192,23 @@
     </header>
 
     <section class="hero">
-      <span class="badge">iPhone · iOS 18+</span>
+      <span class="badge">iPhone &amp; iPad &middot; iOS 18+ / Liquid Glass iOS 26+</span>
       <h1>Peck — Smart Screenshot Sort<br>Peck — 相册截图智能整理</h1>
       <p class="lead">
-        Clear titles, key takeaways, clean full text, and one-tap actions—all staying right on your iPhone, with no account and no uploads.<br>
-        清晰的标题、重点摘要、干干净净的完整文字与顺手快捷操作——全程留在你的 iPhone 本地，免账号、不上传。
+        Clear titles, key takeaways, clean full text, and one-tap actions—all staying offline on your iPhone and iPad. Free 14-day full trial, pay once to keep forever, zero subscriptions, zero data collected.<br>
+        清晰的标题、重点摘要、干干净净的完整文字与顺手快捷操作——全程留在你的 iPhone 与 iPad 本地离线完成。免费完整试用 14 天，喜欢再一次买断，无订阅、不收集数据。
       </p>
     </section>
 
     <div class="grid">
       <div class="card">
         <h2>Support &amp; FAQ / 使用帮助</h2>
-        <p>Answers to common questions about the last-30-days window, tapping older screenshots, manual imports, device support, and clearing local data.</p>
+        <p>Answers on the 14-day free trial, Peck Lifetime one-time purchase &amp; Family Sharing, all-history organizing, multi-select batch tools, supported devices, and clearing local data.</p>
         <a class="btn" href="./support.html">Open Support Page &rarr;</a>
       </div>
       <div class="card">
         <h2>Privacy Policy / 隐私政策</h2>
-        <p>Full details in English and Simplified Chinese (with 5-language summary) explaining our zero-collection commitment and local file protection.</p>
+        <p>Full details in English and Simplified Chinese (with 5-language summary) covering our zero-collection commitment, offline StoreKit receipt verification, and local file protection.</p>
         <a class="btn" href="./privacy.html">Read Privacy Policy &rarr;</a>
       </div>
     </div>
@@ -198,11 +216,11 @@
     <section class="section">
       <h2>Privacy at a Glance / 五语隐私摘要</h2>
       <ul class="lang-list">
-        <li><strong>English:</strong> Everything in Peck stays right on your iPhone—no internet connection and no account required. We do not collect, upload, track, or sell your screenshots, text, or personal data, and the app contains zero advertising or analytics SDKs.</li>
-        <li><strong>简体中文：</strong>Peck 的所有处理都在你的 iPhone 本地完成，无需联网、无需注册账号。我们不收集、不上传、不出售你的任何截图、文字或个人数据，也不包含任何广告或第三方追踪代码。</li>
-        <li><strong>繁體中文：</strong>Peck 的所有處理都在你的 iPhone 本機完成，免聯網、免註冊帳號。我們不收集、不上傳、不出售你的任何截圖、文字或個人資料，也不含任何廣告或第三方追蹤程式碼。</li>
-        <li><strong>日本語：</strong>Peck の処理はすべてお使いの iPhone 内で完結し、ネット接続もアカウント登録も不要です。スクリーンショット・テキスト・個人データを収集・送信・販売することは一切なく、広告や追跡用の仕組みも含みません。</li>
-        <li><strong>한국어：</strong>Peck의 모든 처리는 사용자의 iPhone 안에서만 이루어지며, 인터넷 연결이나 계정이 필요 없습니다. 스크린샷·텍스트·개인 데이터를 수집·업로드·판매하지 않고 광고나 추적 SDK도 포함하지 않습니다.</li>
+        <li><strong>English:</strong> Everything in Peck stays right on your device (iPhone and iPad)—no internet connection and no account required. We do not collect, upload, track, or sell your screenshots, text, or personal data, and the app contains zero advertising or analytics SDKs.</li>
+        <li><strong>简体中文：</strong>Peck 的所有整理与搜索都在你的设备（iPhone 与 iPad）本地离线完成，无需联网、无需注册账号。我们不收集、不上传、不出售你的任何截图、文字或个人数据，也不包含任何广告或第三方追踪代码。</li>
+        <li><strong>繁體中文：</strong>Peck 的所有整理與搜尋都在你的裝置（iPhone 與 iPad）本機離線完成，免聯網、免註冊帳號。我們不收集、不上傳、不出售你的任何截圖、文字或個人資料，也不含任何廣告或第三方追蹤程式碼。</li>
+        <li><strong>日本語：</strong>Peck の整理・検索処理はすべてお使いの端末（iPhone・iPad）内でオフライン完結し、ネット接続もアカウント登録も不要です。スクリーンショット・テキスト・個人データを収集・送信・販売することは一切なく、広告や追跡用の仕組みも含みません。</li>
+        <li><strong>한국어：</strong>Peck의 모든 정리와 검색은 사용자의 기기(iPhone·iPad) 안에서 오프라인으로 이루어지며, 인터넷 연결이나 계정이 필요 없습니다. 스크린샷·텍스트·개인 데이터를 수집·업로드·판매하지 않고 광고나 추적 SDK도 포함하지 않습니다.</li>
       </ul>
     </section>
 

@@ -4,26 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peck Support / Peck 使用帮助与支持</title>
-  <meta name="description" content="Get help with Peck for iPhone. Frequently asked questions and support contact.">
+  <meta name="description" content="Get help with Peck for iPhone and iPad. Frequently asked questions about trial, Peck Lifetime, offline organizing, and privacy.">
   <style>
     :root {
-      --bg: #F8F5EF;
-      --card: #FFFDF9;
-      --ink: #1E1D1B;
-      --muted: #66615A;
-      --line: #E6E0D4;
-      --accent: #C84B31;
-      --accent-soft: #F7E8E3;
+      --bg: #F2F2F4;
+      --card: #FFFFFF;
+      --subtle: #F7F7F9;
+      --ink: #111114;
+      --muted: #585860;
+      --line: #E2E2E7;
+      --accent: #111114;
+      --accent-soft: #EBEBEF;
+      --crest: #D43B32;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #161513;
-        --card: #201E1B;
-        --ink: #F2EFE9;
-        --muted: #ACA59A;
-        --line: #33302B;
-        --accent: #E26B52;
-        --accent-soft: #36221D;
+        --bg: #060608;
+        --card: #121216;
+        --subtle: #1A1A20;
+        --ink: #F6F6F9;
+        --muted: #A4A4AE;
+        --line: #282830;
+        --accent: #F6F6F9;
+        --accent-soft: #1E1E25;
+        --crest: #E5534B;
       }
     }
     * { box-sizing: border-box; }
@@ -60,14 +64,26 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: var(--ink);
-      color: var(--bg);
+      background: #111114;
+      color: #F6F6F9;
       display: grid;
       place-items: center;
       font-weight: 700;
       font-size: 18px;
+      position: relative;
+      border: 1px solid var(--line);
     }
-    .brand-name { font-weight: 700; font-size: 18px; }
+    .mark::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--crest);
+    }
+    .brand-name { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
     nav { display: flex; gap: 18px; flex-wrap: wrap; }
     nav a {
       color: var(--muted);
@@ -75,21 +91,22 @@
       font-size: 14px;
       font-weight: 500;
     }
-    nav a:hover, nav a.active { color: var(--accent); }
-    h1 { margin: 32px 0 8px; font-size: 28px; line-height: 1.3; }
+    nav a:hover, nav a.active { color: var(--ink); font-weight: 600; }
+    h1 { margin: 32px 0 8px; font-size: 28px; line-height: 1.3; letter-spacing: -0.02em; }
     .meta { color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
     .contact-box {
-      background: var(--accent-soft);
-      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
       padding: 18px 22px;
       margin-bottom: 24px;
       font-size: 15px;
     }
-    .contact-box a { color: var(--accent); font-weight: 600; }
+    .contact-box a { color: var(--ink); font-weight: 600; }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 26px;
       margin-bottom: 22px;
     }
@@ -101,7 +118,7 @@
     }
     h3 { margin: 20px 0 6px; font-size: 15.5px; }
     p { margin: 0 0 10px; font-size: 14.5px; color: var(--muted); }
-    a { color: var(--accent); }
+    a { color: var(--ink); }
     footer {
       margin-top: 36px;
       padding-top: 20px;
@@ -113,6 +130,8 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -130,50 +149,62 @@
     </header>
 
     <h1>Peck Support / 使用帮助与支持</h1>
-    <p class="meta">Need help with Peck on iPhone? Find quick answers below or email us anytime.</p>
+    <p class="meta">Need help with Peck on iPhone or iPad? Find quick answers below or email us anytime.</p>
 
     <div class="contact-box">
       <strong>Support Email / 联系邮箱：</strong>
       <a href="mailto:hello@sprachspiel.io">hello@sprachspiel.io</a><br>
-      <span>When reporting an issue, sharing your iPhone model, iOS version, and app version (shown at the bottom of Settings) helps us respond faster.</span>
+      <span>When reporting an issue, sharing your device name (iPhone / iPad), OS version, and app version (shown in Settings &rsaquo; About Peck) helps us respond faster.</span>
     </div>
 
     <section class="card" id="faq-en">
       <h2>Frequently Asked Questions (English)</h2>
 
-      <h3>Why does Peck automatically organize screenshots from the last 30 days?</h3>
-      <p>To keep launch fast and protect your iPhone battery, Peck automatically organizes screenshots from the last 30 days in your Photos library. Older screenshots still appear in your timeline as lightweight cards—just tap any older screenshot to organize it on the spot.</p>
+      <h3>How do the 14-day free trial and Peck Lifetime work?</h3>
+      <p>Peck 2.0 includes a full-featured 14-day free trial with unlimited screenshots—no credit card and no auto-renewal. The trial starts only when you activate your real library (granting Photos access or importing your first image); browsing the built-in Sample Library never uses trial days. After 14 days, every screenshot you already organized stays permanently readable, searchable, shareable, and actionable. To keep organizing new screenshots (and unlock 1-tap all-history organizing), you can make a single one-time purchase of <strong>Peck Lifetime</strong> ($9.99 USD or local equivalent), which covers iPhone and iPad with Family Sharing enabled and zero subscriptions. Early supporters who downloaded Peck 1.0 or 1.1 receive Peck Lifetime automatically for free.</p>
+
+      <h3>How do I restore my purchase on a new device?</h3>
+      <p>Open <strong>Settings</strong>, tap <strong>View Lifetime</strong> (or the Restore Purchases row), and tap <strong>Restore Purchases</strong>. Your one-time purchase is linked to your Apple ID and works offline after verification.</p>
+
+      <h3>Why does Peck default to organizing the last 30 days, and can I organize all older screenshots?</h3>
+      <p>To keep launch fast and protect your battery, Peck defaults to automatically organizing screenshots from the last 30 days, while older screenshots remain visible in your timeline and organize locally the moment you tap one. With <strong>Peck Lifetime</strong>, you can also turn on <strong>Settings &rsaquo; Organize all older screenshots</strong> to index your entire screenshot history offline (finishing summaries quietly while plugged in).</p>
 
       <h3>Can I add long screenshots, regular photos, or clipboard images?</h3>
-      <p>Yes. Tap the <strong>+</strong> button on the home screen to pick any image from Photos or paste an image from your clipboard. Manually added images are organized right away regardless of date and do not require full Photos access.</p>
+      <p>Yes. Tap the <strong>+</strong> button on the home screen to pick any image from Photos or paste from your clipboard, or drag and drop images in iPad Split View. Manually added images are organized right away regardless of date and do not require full Photos access.</p>
+
+      <h3>Does Peck ever delete photos from my Photos library?</h3>
+      <p>Never automatically or in the background. <strong>Settings &rsaquo; Manage Library &rsaquo; Clear local data</strong> and standard removal (<strong>Remove from Peck Only</strong>) never touch your Photos library. Only if you enter multi-select mode and explicitly choose <strong>Also Delete Originals from Photos</strong> does Peck invoke Apple&rsquo;s system confirmation dialog, requiring your confirmation before iOS or iPadOS deletes those originals.</p>
+
+      <h3>Which devices are supported?</h3>
+      <p>Peck runs natively on iPhone, iPhone Duo, and iPad with iOS 18 / iPadOS 18 or later (with native Liquid Glass on iOS 26+). Devices with <strong>6 GB RAM or more</strong> (such as iPhone 13 Pro, iPhone 14, iPhone 15, iPhone 16 series, iPhone Duo, and M-series / 6 GB+ iPads) run full automatic summaries and smart organizing. Older devices with under 6 GB RAM automatically run <strong>Local Text Mode</strong>—offline text reading, full-text search, original highlighting, sharing, and quick actions remain permanently free with no paywall.</p>
 
       <h3>Does Peck upload my screenshots or need an internet connection?</h3>
-      <p>No. Everything happens right on your iPhone—even in Airplane Mode. Peck has no user accounts, no ads, and collects zero personal data. Read our full <a href="./privacy.html">Privacy Policy</a> for details.</p>
-
-      <h3>Which iPhones are supported?</h3>
-      <p>Peck requires iOS 18 or later. iPhones with 8 GB RAM or more (such as iPhone 15 Pro, iPhone 16 series, and newer) run full automatic summaries and smart organizing. iPhones with under 8 GB RAM automatically switch to Local Text Mode so text reading, full-text search, original highlighting, sharing, and quick actions all work cleanly without internet.</p>
-
-      <h3>How do I clear Peck's local data?</h3>
-      <p>Open <strong>Settings &rsaquo; Manage Library &rsaquo; Clear local data</strong>. This removes local records, thumbnails, favorites, and manually imported copies inside Peck, and never deletes original screenshots from your iPhone Photos app.</p>
+      <p>No. Everything happens right on your device—even in Airplane Mode. Peck has no user accounts, no ads, and collects zero personal data. Read our full <a href="./privacy.html">Privacy Policy</a> for details.</p>
     </section>
 
     <section class="card" id="faq-zh">
       <h2>常见问题（简体中文）</h2>
 
-      <h3>为什么默认只自动整理最近 30 天的截图？</h3>
-      <p>为了省电又流畅，Peck 默认自动整理相册里最近 30 天的系统截图。30 天前更早的截图依然会保留在列表里，哪张需要就点哪张，马上在你的手机本地帮你理好。</p>
+      <h3>14 天免费试用和「Peck 永久版」是怎么运作的？</h3>
+      <p>Peck 2.0 提供 14 天不限张数的全功能免费试用，无需绑卡、无自动扣款。试用仅在你首次启用真实资料库（授权相册或手动导入图片）时开始计时，体验示例资料库不消耗试用期。试用到期后，所有已整理截图永久可读、可搜、可分享、可执行快捷操作；如需继续整理新截图或开启一键整理全部历史截图，可一次性买断<strong>「Peck 永久版」</strong>（支持 iPhone 与 iPad 并开启家人共享，无任何订阅）。下载过 Peck 1.0 或 1.1 的早期用户会自动永久免费解锁 2.0 永久版。</p>
+
+      <h3>换机或重装后怎么恢复购买？</h3>
+      <p>打开<strong>设置</strong>，点击顶部卡片的<strong>了解永久版</strong>（或恢复购买入口）并点击<strong>恢复购买</strong>即可。永久版与你的 Apple ID 绑定，验证后断网照常使用。</p>
+
+      <h3>为什么默认只自动整理近 30 天？可以一键整理全部历史截图吗？</h3>
+      <p>为了省电又流畅，Peck 默认自动整理相册里最近 30 天的系统截图，更早的截图保留在列表中，点开哪张就会在本地即时理好。拥有<strong>「Peck 永久版」</strong>后，你可以在<strong>设置 &rsaquo; 一键整理全部历史截图</strong>打开全历史整理，先快速建立全文检索，并在充电空闲时于本机离线补齐摘要。</p>
 
       <h3>长截图、普通照片或剪贴板里的图片怎么添加？</h3>
-      <p>点首页右上角的 <strong>+</strong> 按钮，可以手动从相册挑选长截图或普通照片，也可以直接粘贴剪贴板里的图片。主动添加的图片不受 30 天范围限制，也不需要开启相册完整访问权限。</p>
+      <p>点首页右上角的 <strong>+</strong> 按钮，可以手动从相册挑选长截图或普通照片，也可以直接粘贴剪贴板里的图片（iPad 还支持分屏拖放导入）。主动添加的图片不受 30 天范围限制，也不需要开启相册完整访问权限。</p>
+
+      <h3>Peck 会删掉我系统相册里的原图吗？</h3>
+      <p>绝不会自动或在后台删除。前往<strong>设置 &rsaquo; 管理资料 &rsaquo; 清除本机资料</strong>，或日常移除中的<strong>「仅从 Peck 移除（保留相册原图）」</strong>都不会动你相册里的原图。只有在多选管理中你主动点选<strong>「同时从系统相册删除原图」</strong>时，才会弹出系统删除确认框，必须经你亲手确认后系统才会删除所选原图。</p>
+
+      <h3>支持哪些设备？</h3>
+      <p>Peck 原生支持运行 iOS 18 / iPadOS 18 及以上系统的 iPhone、iPhone Duo 与 iPad（iOS 26+ 支持原生 Liquid Glass）。<strong>6 GB 及以上内存的设备</strong>（如 iPhone 13 Pro、iPhone 14、iPhone 15、iPhone 16 系列、iPhone Duo 及 M 系列 / 6 GB 以上 iPad）可完整使用自动摘要与智能整理；6 GB 以下内存的旧设备自动运行<strong>轻巧文字模式</strong>，本地识字、全文搜索、原图高亮、分享与快捷操作永久免费且不联网可用。</p>
 
       <h3>Peck 会上传我的截图吗？没网能用吗？</h3>
-      <p>不会上传，也不需要联网。所有识别、整理和搜索都在你的 iPhone 本地完成，开飞行模式也能照常使用。无账号、无广告、不收集任何数据，详情可查看 <a href="./privacy.html">隐私政策</a>。</p>
-
-      <h3>支持哪些 iPhone 机型？</h3>
-      <p>需要 iOS 18 及以上系统。8 GB 及以上内存的 iPhone（如 iPhone 15 Pro、iPhone 16 系列及更新机型）可完整使用自动摘要与智能整理；8 GB 以下内存的 iPhone 会自动切换为轻巧文字模式，本地识字、全文搜索、原图定位、复制分享和常用快捷操作一样不联网就能用。</p>
-
-      <h3>怎么清空本机记录？会删掉我相册里的原图吗？</h3>
-      <p>前往 <strong>设置 &rsaquo; 管理资料 &rsaquo; 清除本机资料</strong> 即可一键清空 Peck 本机记录、缩略图、收藏和主动导入的副本，绝对不会删除你系统相册里的原图。</p>
+      <p>不会上传，也不需要联网。所有识别、整理和搜索都在你的设备本地完成，开飞行模式也能照常使用。无账号、无广告、不收集任何数据，详情可查看 <a href="./privacy.html">隐私政策</a>。</p>
     </section>
 
     <footer>

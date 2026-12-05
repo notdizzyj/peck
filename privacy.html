@@ -4,26 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peck Privacy Policy / Peck 隐私政策</title>
-  <meta name="description" content="Peck Privacy Policy — Everything stays on your iPhone. Zero data collection, zero accounts, zero tracking.">
+  <meta name="description" content="Peck Privacy Policy — Everything stays on your iPhone and iPad. Zero data collection, zero accounts, zero tracking, offline StoreKit receipt verification.">
   <style>
     :root {
-      --bg: #F8F5EF;
-      --card: #FFFDF9;
-      --ink: #1E1D1B;
-      --muted: #66615A;
-      --line: #E6E0D4;
-      --accent: #C84B31;
-      --accent-soft: #F7E8E3;
+      --bg: #F2F2F4;
+      --card: #FFFFFF;
+      --subtle: #F7F7F9;
+      --ink: #111114;
+      --muted: #585860;
+      --line: #E2E2E7;
+      --accent: #111114;
+      --accent-soft: #EBEBEF;
+      --crest: #D43B32;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #161513;
-        --card: #201E1B;
-        --ink: #F2EFE9;
-        --muted: #ACA59A;
-        --line: #33302B;
-        --accent: #E26B52;
-        --accent-soft: #36221D;
+        --bg: #060608;
+        --card: #121216;
+        --subtle: #1A1A20;
+        --ink: #F6F6F9;
+        --muted: #A4A4AE;
+        --line: #282830;
+        --accent: #F6F6F9;
+        --accent-soft: #1E1E25;
+        --crest: #E5534B;
       }
     }
     * { box-sizing: border-box; }
@@ -60,14 +64,26 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: var(--ink);
-      color: var(--bg);
+      background: #111114;
+      color: #F6F6F9;
       display: grid;
       place-items: center;
       font-weight: 700;
       font-size: 18px;
+      position: relative;
+      border: 1px solid var(--line);
     }
-    .brand-name { font-weight: 700; font-size: 18px; }
+    .mark::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--crest);
+    }
+    .brand-name { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
     nav { display: flex; gap: 18px; flex-wrap: wrap; }
     nav a {
       color: var(--muted);
@@ -75,11 +91,12 @@
       font-size: 14px;
       font-weight: 500;
     }
-    nav a:hover, nav a.active { color: var(--accent); }
+    nav a:hover, nav a.active { color: var(--ink); font-weight: 600; }
     h1 {
       margin: 32px 0 8px;
       font-size: 28px;
       line-height: 1.3;
+      letter-spacing: -0.02em;
     }
     .meta {
       color: var(--muted);
@@ -103,11 +120,11 @@
       font-size: 13.5px;
       font-weight: 500;
     }
-    .toc a:hover { border-color: var(--accent); color: var(--accent); }
+    .toc a:hover { border-color: var(--ink); background: var(--accent-soft); }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 26px;
       margin-bottom: 22px;
     }
@@ -116,6 +133,7 @@
       font-size: 21px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--line);
+      letter-spacing: -0.015em;
     }
     h3 {
       margin: 22px 0 8px;
@@ -124,12 +142,14 @@
     p, li { font-size: 15px; }
     ul { padding-left: 20px; margin: 8px 0; }
     li { margin-bottom: 6px; }
-    a { color: var(--accent); }
+    a { color: var(--ink); text-decoration-color: var(--muted); text-underline-offset: 3px; }
+    a:hover { text-decoration-color: var(--ink); }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
-      background: var(--bg);
-      padding: 2px 6px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      padding: 1px 6px;
       border-radius: 5px;
     }
     footer {
@@ -143,6 +163,8 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -161,7 +183,7 @@
 
     <h1>Peck Privacy Policy / Peck 隐私政策</h1>
     <div class="meta">
-      Effective Date / 生效日期：2026-11-21<br>
+      Effective Date / 生效日期：2026-12-06<br>
       Developer / 开发者：Hangzhou Xinshengji Cultural Communication Co., Ltd（杭州新声纪文化传播有限公司）
     </div>
 
@@ -174,62 +196,70 @@
     <section class="card" id="summary">
       <h2>Summary in 5 Languages / 五语摘要</h2>
       <ul>
-        <li><strong>English:</strong> Everything in Peck stays right on your iPhone—no internet connection and no account required. We do not collect, upload, track, or sell your screenshots, text, or personal data, and the app contains zero advertising or analytics SDKs.</li>
-        <li><strong>简体中文：</strong>Peck 的所有处理都在你的 iPhone 本地完成，无需联网、无需注册账号。我们不收集、不上传、不出售你的任何截图、文字或个人数据，也不包含任何广告或第三方追踪代码。</li>
-        <li><strong>繁體中文：</strong>Peck 的所有處理都在你的 iPhone 本機完成，免聯網、免註冊帳號。我們不收集、不上傳、不出售你的任何截圖、文字或個人資料，也不含任何廣告或第三方追蹤程式碼。</li>
-        <li><strong>日本語：</strong>Peck の処理はすべてお使いの iPhone 内で完結し、ネット接続もアカウント登録も不要です。スクリーンショット・テキスト・個人データを収集・送信・販売することは一切なく、広告や追跡用の仕組みも含みません。</li>
-        <li><strong>한국어：</strong>Peck의 모든 처리는 사용자의 iPhone 안에서만 이루어지며, 인터넷 연결이나 계정이 필요 없습니다. 스크린샷·텍스트·개인 데이터를 수집·업로드·판매하지 않고 광고나 추적 SDK도 포함하지 않습니다.</li>
+        <li><strong>English:</strong> Everything in Peck stays right on your device (iPhone and iPad)—no internet connection and no account required. We do not collect, upload, track, or sell your screenshots, text, or personal data, and the app contains zero advertising or analytics SDKs. In-App Purchases are processed by Apple App Store; Peck verifies Apple-signed purchase receipts strictly offline on your device and collects or transmits zero transaction or identity data.</li>
+        <li><strong>简体中文：</strong>Peck 的所有整理与搜索都在你的设备（iPhone 与 iPad）本地离线完成，无需联网、无需注册账号。我们不收集、不上传、不出售你的任何截图、文字或个人数据，也不包含任何广告或第三方追踪代码。应用内购买由 Apple App Store 处理，Peck 仅在本机离线验证购买凭证，不向开发者收集或传输任何交易或身份数据。</li>
+        <li><strong>繁體中文：</strong>Peck 的所有整理與搜尋都在你的裝置（iPhone 與 iPad）本機離線完成，免聯網、免註冊帳號。我們不收集、不上傳、不出售你的任何截圖、文字或個人資料，也不含任何廣告或第三方追蹤程式碼。App 內購買由 Apple App Store 處理，Peck 僅在本機離線驗證購買憑證，不向開發者收集或傳輸任何交易或身分資料。</li>
+        <li><strong>日本語：</strong>Peck の整理・検索処理はすべてお使いの端末（iPhone・iPad）内でオフライン完結し、ネット接続もアカウント登録も不要です。スクリーンショット・テキスト・個人データを収集・送信・販売することは一切なく、広告や追跡用の仕組みも含みません。App 内課金は Apple App Store によって処理され、Peck は購入証明を端末内でオフライン検証するだけで、取引情報や個人情報を開発者へ収集・送信することはありません。</li>
+        <li><strong>한국어：</strong>Peck의 모든 정리와 검색은 사용자의 기기(iPhone·iPad) 안에서 오프라인으로 이루어지며, 인터넷 연결이나 계정이 필요 없습니다. 스크린샷·텍스트·개인 데이터를 수집·업로드·판매하지 않고 광고나 추적 SDK도 포함하지 않습니다. 앱 내 구입은 Apple App Store에서 처리되며, Peck은 Apple이 서명한 구입 영수증을 기기 내에서 오프라인으로만 검증하고 거래나 신원 데이터를 전혀 수집·전송하지 않습니다.</li>
       </ul>
     </section>
 
     <section class="card" id="en">
       <h2>English Version</h2>
-      <p>Peck is a screenshot organizer and search app that runs completely on your iPhone without requiring an internet connection. This Privacy Policy matches the in-app <strong>Settings &rsaquo; Data &amp; Privacy</strong> screen.</p>
+      <p>Peck is a screenshot organizer and search app that runs completely on your device (iPhone and iPad) without requiring an internet connection. This Privacy Policy matches the in-app <strong>Settings &rsaquo; Data &amp; Privacy</strong> screen.</p>
 
       <h3>1. Data Not Collected</h3>
       <ul>
         <li>Peck has <strong>no user accounts</strong> and never asks for your name, email address, phone number, or personal identifiers.</li>
         <li>Peck <strong>never uploads</strong> your screenshots, thumbnails, recognized text, search queries, titles, summaries, favorites, or edits to our servers or any third party.</li>
-        <li>Peck contains <strong>zero advertising SDKs, zero analytics services, and zero cross-app tracking</strong> (<code>NSPrivacyTracking = false</code>, <code>NSPrivacyCollectedDataTypes = []</code>).</li>
+        <li>Peck contains <strong>zero advertising SDKs, zero analytics services, zero third-party purchase SDKs, and zero cross-app tracking</strong> (<code>NSPrivacyTracking = false</code>, <code>NSPrivacyCollectedDataTypes = []</code>), keeping App Store&rsquo;s <strong>Data Not Collected</strong> privacy label intact.</li>
       </ul>
 
       <h3>2. Photo Library &amp; Manual Imports</h3>
       <ul>
-        <li><strong>Last-30-days automatic organizing &amp; on-demand older screenshots:</strong> Only after you grant Photos access does Peck read images flagged as screenshots within the scope you allow (Full Access or Limited Selected Photos). To keep things fast and kind to your battery, automatic organizing focuses on screenshots from the <strong>last 30 days</strong>; older screenshots (&gt; 30 days) appear only as lightweight thumbnail cards and are organized locally on demand only when you tap them.</li>
-        <li><strong>Manual imports &amp; clipboard paste:</strong> Images you manually pick via the system photo picker or paste from your clipboard bypass the 30-day automatic window and are kept as separate local copies inside Peck's app container. Revoking Photos access clears automatically scanned photo caches while keeping manually imported copies until you remove or clear them.</li>
-        <li><strong>iCloud Photos:</strong> If you use Apple's iCloud Photos, iOS PhotoKit may download originals from your own iCloud library to your device according to your system settings. Peck never sends images to third-party servers.</li>
+        <li><strong>Last-30-days automatic organizing, on-demand older screenshots &amp; optional all-history organizing:</strong> Only after you grant Photos access does Peck read images flagged as screenshots within the scope you allow (Full Access or Limited Selected Photos). To keep things fast and kind to your battery, automatic organizing defaults to screenshots from the <strong>last 30 days</strong>; older screenshots (&gt; 30 days) appear as lightweight thumbnail cards and are organized locally on demand when you tap them. <code>Peck Lifetime</code> users may optionally enable <strong>Organize all older screenshots</strong> in Settings to organize older history locally offline (including offline background finishing while plugged in, with no network access).</li>
+        <li><strong>Manual imports, drag-and-drop &amp; clipboard paste:</strong> Images you manually pick via the system photo picker, drag and drop on iPad, or paste from your clipboard bypass the 30-day automatic window and are kept as separate local copies inside Peck&rsquo;s app container. Revoking Photos access clears automatically scanned photo caches while keeping manually imported copies until you remove or clear them.</li>
+        <li><strong>iCloud Photos:</strong> If you use Apple&rsquo;s iCloud Photos, iOS / iPadOS PhotoKit may download originals from your own iCloud library to your device according to your system settings. Peck never sends images to third-party servers.</li>
       </ul>
 
       <h3>3. Local Processing &amp; Storage Protection</h3>
       <ul>
-        <li>Text reading, summarizing, organizing, and full-text search all run locally on your iPhone—even in Airplane Mode.</li>
-        <li>Local SQLite databases, thumbnails, and imported copies use iOS <strong>Complete File Protection</strong> and are <strong>excluded from device backups</strong> (<code>isExcludedFromBackup = true</code>).</li>
+        <li>Text reading, summarizing, organizing, and full-text search all run locally on your iPhone or iPad—even in Airplane Mode.</li>
+        <li>Local SQLite databases, thumbnails, and imported copies use system <strong>Complete File Protection</strong> and are <strong>excluded from device backups</strong> (<code>isExcludedFromBackup = true</code>).</li>
         <li>You can enable <strong>App Lock</strong> (Face ID, Touch ID, or device passcode) in Settings; Peck covers the interface automatically when inactive or in the app switcher.</li>
       </ul>
 
-      <h3>4. System Permissions</h3>
+      <h3>4. In-App Purchases &amp; Offline Verification</h3>
+      <ul>
+        <li>In-App Purchases (<code>Peck Lifetime</code>, a single Non-Consumable one-time purchase with Family Sharing and no subscriptions) are processed solely by the <strong>Apple App Store</strong>.</li>
+        <li>Peck verifies Apple-signed purchase receipts strictly <strong>on-device and offline</strong> using Apple&rsquo;s native StoreKit 2 cryptographic verification. Peck uses no developer servers and no third-party payment or attribution SDKs, and <strong>collects or transmits zero transaction, billing, or identity data</strong>.</li>
+        <li>To track the 14-day complimentary trial start date and retain offline entitlement verification, Peck stores minimal state locally in your device Keychain (and optionally Apple&rsquo;s end-to-end encrypted iCloud Keychain if enabled in your system settings). The developer cannot access, read, or collect any Keychain data.</li>
+      </ul>
+
+      <h3>5. System Permissions</h3>
       <ul>
         <li><strong>Photos:</strong> Used to discover screenshots within the scope you grant. You may also decline library access and add individual images manually.</li>
         <li><strong>Reminders:</strong> Requested only when you explicitly tap Save on a reminder you reviewed; Peck never reads or bulk-modifies your reminders.</li>
-        <li><strong>Calendar:</strong> Uses Apple's out-of-process system event editor (<code>EKEventEditViewController</code>) so you always confirm before saving; Peck does not request Calendar read permission or auto-write events.</li>
-        <li><strong>Face ID / Biometrics:</strong> Used solely to unlock your local library when you enable App Lock. Biometric data stays in the iOS Secure Enclave and is never accessible to Peck.</li>
-        <li><strong>Clipboard:</strong> Accessed only when you explicitly tap &ldquo;Paste from Clipboard&rdquo; or tap a Copy action.</li>
+        <li><strong>Calendar:</strong> Uses Apple&rsquo;s out-of-process system event editor (<code>EKEventEditViewController</code>) so you always confirm before saving; Peck does not request Calendar read permission or auto-write events.</li>
+        <li><strong>Face ID / Touch ID / Biometrics:</strong> Used solely to unlock your local library when you enable App Lock. Biometric data stays in the device Secure Enclave and is never accessible to Peck.</li>
+        <li><strong>Clipboard:</strong> Accessed only when you explicitly tap &ldquo;Paste from Clipboard&rdquo; or tap a Copy action (including multi-select merged text copy).</li>
       </ul>
 
-      <h3>5. User-Initiated Sharing &amp; External Actions</h3>
+      <h3>6. User-Initiated Sharing &amp; External Actions</h3>
       <ul>
         <li>Before sharing, you choose what text to include and whether to attach no image, a cropped excerpt, or the full original.</li>
         <li>When you explicitly open a URL, phone number, map address, Calendar/Reminders entry, or system share target, only the information you selected is handed off to that destination app.</li>
       </ul>
 
-      <h3>6. Your Controls &amp; Data Deletion</h3>
+      <h3>7. Your Controls, Data Deletion &amp; Photos Originals</h3>
       <ul>
-        <li>Adjust or revoke system permissions anytime in iOS Settings.</li>
-        <li>Clear all local data, thumbnails, favorites, and imported copies anytime via <strong>Settings &rsaquo; Manage Library &rsaquo; Clear local data</strong> (your original Photos library items are never deleted).</li>
+        <li>Adjust or revoke system permissions anytime in iOS / iPadOS Settings.</li>
+        <li>Clear all local data, thumbnails, favorites, and imported copies anytime via <strong>Settings &rsaquo; Manage Library &rsaquo; Clear local data</strong>—this <strong>never deletes</strong> original items from your Photos library.</li>
+        <li><strong>Multi-select removal &amp; Photos deletion:</strong> Peck <strong>never deletes photos from your Photos library automatically or in the background</strong>. Removing items in Peck defaults to <strong>Remove from Peck Only (Keep in Photos)</strong>. Only if you explicitly choose <strong>&ldquo;Also Delete Originals from Photos&rdquo;</strong> during multi-select batch removal does Peck invoke Apple&rsquo;s system confirmation dialog (<code>PHPhotoLibrary</code>), requiring your explicit confirmation before iOS / iPadOS deletes those originals. If you cancel the system confirmation dialog, nothing is deleted from Photos or Peck.</li>
         <li>Uninstalling Peck permanently removes all local app data from your device.</li>
       </ul>
 
-      <h3>7. Updates &amp; Contact</h3>
+      <h3>8. Updates &amp; Contact</h3>
       <ul>
         <li>Any updates to this Privacy Policy will be posted here with an updated effective date.</li>
         <li>Support &amp; Privacy Contact: <a href="mailto:hello@sprachspiel.io">hello@sprachspiel.io</a></li>
@@ -238,52 +268,60 @@
 
     <section class="card" id="zh-Hans">
       <h2>中文版（简体中文）</h2>
-      <p>Peck 是一款完全在你的 iPhone 本地运行的截图整理与搜索工具，无需联网即可使用。本隐私政策与 Peck 应用内「设置 &rsaquo; 数据与隐私」完全一致。</p>
+      <p>Peck 是一款完全在你的设备（iPhone 与 iPad）本地运行的截图整理与搜索工具，无需联网即可使用。本隐私政策与 Peck 应用内「设置 &rsaquo; 数据与隐私」完全一致。</p>
 
       <h3>1. 我们不收集任何数据</h3>
       <ul>
         <li>Peck <strong>不提供账号系统</strong>，也不会向你索取姓名、邮箱、手机号或任何身份信息。</li>
         <li>Peck <strong>绝不向开发者或任何第三方服务器上传</strong>你的截图原图、缩略图、文字内容、搜索词、标题、摘要、收藏或编辑记录。</li>
-        <li>Peck <strong>不包含任何广告 SDK、统计分析 SDK 或跨应用追踪代码</strong>（<code>NSPrivacyTracking = false</code>，<code>NSPrivacyCollectedDataTypes = []</code>）。</li>
+        <li>Peck <strong>不包含任何广告 SDK、统计分析 SDK、第三方支付 SDK 或跨应用追踪代码</strong>（<code>NSPrivacyTracking = false</code>，<code>NSPrivacyCollectedDataTypes = []</code>，App Store 隐私标签维持<strong>「不收集任何数据（Data Not Collected）」</strong>）。</li>
       </ul>
 
       <h3>2. 相册访问与主动添加</h3>
       <ul>
-        <li><strong>近 30 天自动整理与更早截图按需整理：</strong>只有在你授予系统相册权限后，Peck 才会读取你允许范围内（完整授权或「仅所选照片」有限授权）的系统截图。为了省电和流畅，自动整理默认聚焦<strong>近 30 天</strong>的截图；30 天前更早的截图只显示轻量缩略卡片，等你主动点开单张时才会在你的手机本地即时整理。</li>
-        <li><strong>主动挑选或粘贴图片：</strong>通过系统照片选择器手动挑选的图片，或你主动点击「粘贴剪贴板图片」导入的图片，不受 30 天自动整理范围限制，并在 Peck 本机沙盒内保存一份独立副本。撤销系统相册权限时，Peck 会清理相册自动扫描缓存，但不会替你删掉你主动导入的独立副本（你随时可以在应用内单独移除或一键清空）。</li>
-        <li><strong>iCloud 照片：</strong>如果你开启了系统的「iCloud 照片」，iOS 可能会按你的系统设置从你自己的 iCloud 下载原图到本机，这一过程由 Apple 系统直接完成，Peck 不会将图片发给任何第三方。</li>
+        <li><strong>近 30 天自动整理、按需整理与可选全历史整理：</strong>只有在你授予系统相册权限后，Peck 才会读取你允许范围内（完整授权或「仅所选照片」有限授权）的系统截图。为了省电和流畅，自动整理默认聚焦<strong>近 30 天</strong>的截图；30 天前更早的截图只显示轻量缩略卡片，等你主动点开单张时才会在你的设备本地即时整理。<code>Peck 永久版</code> 用户也可在设置中按需开启「一键整理全部历史截图」，整个过程同样完全在本机离线执行（并在设备充电空闲时于本机后台无网络续跑）。</li>
+        <li><strong>主动挑选或粘贴图片：</strong>通过系统照片选择器手动挑选的图片、iPad 拖放导入的图片，或你主动点击「粘贴剪贴板图片」导入的图片，不受 30 天自动整理范围限制，并在 Peck 本机沙盒内保存一份独立副本。撤销系统相册权限时，Peck 会清理相册自动扫描缓存，但不会替你删掉你主动导入的独立副本（你随时可以在应用内单独移除或一键清空）。</li>
+        <li><strong>iCloud 照片：</strong>如果你开启了系统的「iCloud 照片」，iOS / iPadOS 可能会按你的系统设置从你自己的 iCloud 下载原图到本机，这一过程由 Apple 系统直接完成，Peck 不会将图片发给任何第三方。</li>
       </ul>
 
       <h3>3. 本地处理与存储保护</h3>
       <ul>
-        <li>文字识别、内容整理与全文搜索全部在你的 iPhone 本地执行，开启飞行模式也能完整使用。</li>
-        <li>本机数据库、缩略图与导入副本均启用 iOS <strong>完整文件保护（Complete File Protection）</strong>，并明确<strong>排除在设备备份之外（<code>isExcludedFromBackup = true</code>）</strong>。</li>
+        <li>文字识别、内容整理与全文搜索全部在你的 iPhone 或 iPad 本地执行，开启飞行模式也能完整使用。</li>
+        <li>本机数据库、缩略图与导入副本均启用系统<strong>完整文件保护（Complete File Protection）</strong>，并明确<strong>排除在设备备份之外（<code>isExcludedFromBackup = true</code>）</strong>。</li>
         <li>你可以在「设置 &rsaquo; 应用锁」开启 Face ID / Touch ID / 设备密码锁；切出应用或进入后台时，界面会自动遮盖以防任务切换器露出截图内容。</li>
       </ul>
 
-      <h3>4. 系统权限说明</h3>
+      <h3>4. 应用内购买与离线验证</h3>
+      <ul>
+        <li>应用内购买（<code>Peck 永久版</code> 一次性非消耗型买断，支持家人共享，无订阅）完全由 <strong>Apple App Store</strong> 处理。</li>
+        <li>Peck 仅使用 Apple 原生 StoreKit 2 在你的设备本地<strong>离线验证 Apple 签名的购买凭证（JWS）</strong>，不连接开发者服务器，不接入任何第三方商业化或统计归因 SDK，也<strong>不向开发者收集或传输任何交易、账单或身份数据</strong>。</li>
+        <li>为记录 14 天免费试用起点及离线保留已验证权益，Peck 仅在你的设备钥匙串（以及你自主开启的 Apple 系统 iCloud 钥匙串）中保存本地状态标记；iCloud 钥匙串由 Apple 端到端加密托管，开发者无法访问、查看或收集其中的任何信息。</li>
+      </ul>
+
+      <h3>5. 系统权限说明</h3>
       <ul>
         <li><strong>照片（Photos）：</strong>用于自动发现并整理你允许访问的系统截图；你也可以拒绝完整访问，只通过系统选择器手动添加单张图片。</li>
         <li><strong>提醒事项（Reminders）：</strong>只会在你主动点击「保存」创建单条提醒时按需请求权限，不会读取或修改你的其他提醒列表。</li>
         <li><strong>日历（Calendar）：</strong>通过系统自带的日程编辑界面（<code>EKEventEditViewController</code>）由你核对后亲手保存，Peck 不申请读取日历权限，也不会自动或批量写入日历。</li>
-        <li><strong>Face ID / 本机认证：</strong>只用于在你主动开启应用锁时解锁本机资料库，生物识别信息由 iOS 安全隔区处理，Peck 无法读取。</li>
-        <li><strong>剪贴板（Pasteboard）：</strong>只在你主动点击「粘贴剪贴板图片」或复制文字时响应你的操作，绝不在后台读取剪贴板。</li>
+        <li><strong>Face ID / Touch ID / 本机认证：</strong>只用于在你主动开启应用锁时解锁本机资料库，生物识别信息由系统安全隔区处理，Peck 无法读取。</li>
+        <li><strong>剪贴板（Pasteboard）：</strong>只在你主动点击「粘贴剪贴板图片」或复制文字（含多选合并复制）时响应你的操作，绝不在后台读取剪贴板。</li>
       </ul>
 
-      <h3>5. 分享与跳转其他应用</h3>
+      <h3>6. 分享与跳转其他应用</h3>
       <ul>
-        <li>分享文字或图片前，你可以自由编辑文字，并选择「不附图片 / 选中片段 / 完整原图」。</li>
+        <li>分享文字或图片前，你可以自由编辑文字，并选择「不附图片 / 截图片段 / 完整原图」。</li>
         <li>当你主动打开链接、拨打电话、查看地图、写入日历／提醒事项，或通过系统分享面板发给备忘录及其他应用时，只有你选中的内容会移交给目标应用；之后的保存与同步由目标应用及你的系统设置控制。</li>
       </ul>
 
-      <h3>6. 你的控制权与数据清除</h3>
+      <h3>7. 你的控制权、数据清除与相册原图删除说明</h3>
       <ul>
-        <li>你可以随时在 iOS「设置」里调整或撤销相册／提醒事项权限。</li>
-        <li>你可以随时在 Peck 内前往 <strong>「设置 &rsaquo; 管理资料 &rsaquo; 清除本机资料」</strong> 一键清空所有本机记录、缩略图、收藏和主动导入的副本（绝不会删除系统相册里的原始截图）。</li>
+        <li>你可以随时在系统「设置」里调整或撤销相册／提醒事项权限。</li>
+        <li>你可以随时在 Peck 内前往 <strong>「设置 &rsaquo; 管理资料 &rsaquo; 清除本机资料」</strong> 一键清空所有本机记录、缩略图、收藏和主动导入的副本；该操作<strong>绝不会删除</strong>系统相册里的原始截图。</li>
+        <li><strong>关于多选删除与系统相册原图：</strong>Peck <strong>绝不会自动或在后台删除</strong>你系统相册中的任何照片。多选移除时，默认仅将截图从 Peck 资料库移出并保留相册原图；只有当你<strong>主动点选「同时从系统相册删除原图」</strong>时，Peck 才会唤起 Apple 系统自带的删除确认弹窗（<code>PHPhotoLibrary</code>），必须经你再次明确确认后，系统才会删除所选原图。若你在系统弹窗中点击取消，相册原图与 Peck 记录均不会被删除。</li>
         <li>卸载 Peck 会彻底删除应用沙盒内的全部本地数据。</li>
       </ul>
 
-      <h3>7. 政策更新与联系我们</h3>
+      <h3>8. 政策更新与联系我们</h3>
       <ul>
         <li>若本政策因功能更新而调整，我们会在此页面及应用内同步更新生效日期。</li>
         <li>隐私与支持咨询邮箱：<a href="mailto:hello@sprachspiel.io">hello@sprachspiel.io</a></li>
